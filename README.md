@@ -1,43 +1,119 @@
-# DeFiLens
+# DefiLens
 
-This is an [Expo](https://expo.dev) project pre-configured with [Uniwind](https://uniwind.dev/) for styling and Solana libraries.
+DefiLens is a mobile DeFi analytics application for the Solana ecosystem.  
+It helps users understand their portfolio through insights rather than raw blockchain data.
 
-## Technologies
+The app indexes wallet assets using public addresses and provides a clear view of holdings, protocol exposure, and portfolio health without requiring wallet connection or transaction permissions.
 
-- [Expo](https://expo.dev)
-- [Uniwind](https://uniwind.dev/) (Tailwind CSS for React Native)
-- [@solana/kit](https://github.com/solana-labs/solana-web3.js)
-- [@wallet-ui/react-native-kit](https://github.com/wallet-ui/wallet-ui)
+DefiLens focuses on **read-only analytics**, allowing users to safely track portfolios, monitor positions, and discover optimization opportunities across Solana DeFi protocols.
 
-## Get started
+---
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Watch-only wallet tracking using public addresses
+- Portfolio asset indexing via Helius DAS API
+- Token holdings and SOL balance overview
+- Protocol exposure insights
+- Portfolio health scoring (planned)
+- Yield optimization insights (planned)
 
-2. Start the app
+---
 
-This steps builds the dependencies for the development client.
+## Tech Stack
 
-```bash
-npm run android
+- Expo
+- React Native
+- TypeScript
+- Uniwind
+- Zustand
+- React Query
+- Solana Web3.js
+- Helius API
+
+---
+
+## Project Structure
+
 ```
 
-In the output, you'll find options to open the app in a:
+src/
+├─ components/
+├─ screens/
+├─ hooks/
+├─ store/
+├─ services/
+└─ utils/
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Learn more
+## Development
 
-To learn more about developing your project with Expo, look at the following resources:
+Install dependencies:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Uniwind documentation](https://uniwind.dev/): Learn how to style your app with Tailwind CSS.
-- [Solana documentation](https://solana.com/docs): Learn how to build on Solana.
+```bash
+pnpm install
+```
+
+Start the development server:
+
+```bash
+pnpm start
+```
+
+Run on device:
+
+```bash
+pnpm android
+pnpm ios
+```
+
+---
+
+## Architecture
+
+DefiLens follows a simple data pipeline:
+
+```
+Wallet Address
+      ↓
+Asset Indexing (Helius)
+      ↓
+Portfolio Normalization
+      ↓
+State Management (Zustand)
+      ↓
+UI Rendering
+```
+
+Future analytics layers will extend this pipeline to include:
+
+- price aggregation
+- DeFi protocol detection
+- portfolio health scoring
+- opportunity analysis
+
+---
+
+## Roadmap
+
+- USD portfolio valuation using Jupiter price feeds
+- DeFi protocol position detection
+- portfolio health score
+- yield opportunity engine
+- portfolio risk alerts
+- multi-wallet portfolio aggregation
+
+---
+
+## Security
+
+DefiLens is a **read-only analytics tool**.
+
+- No private keys stored
+- No transaction signing
+- No custody of funds
+
+Users can track wallets safely using public addresses.
