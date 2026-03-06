@@ -10,6 +10,12 @@
     "slug": "DeFiLens",
     "android": {
       "package": "com.anonymous.kitexpouniwind"
-    }
+    },
+    "ios": {
+      "bundleIdentifier": "com.anonymous.kitexpouniwind"
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }

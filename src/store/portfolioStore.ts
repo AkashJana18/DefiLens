@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { PortfolioAsset } from '../types/portfolio'
+import { PortfolioAsset } from '#src/types/portfolio'
 
 type PortfolioStore = {
   assets: PortfolioAsset[]

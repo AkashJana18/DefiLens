@@ -1,2 +1,13 @@
 @import 'tailwindcss';
 @import 'uniwind';
+
+:root {
+  --dl-bg: #020b22;
+  --dl-bg-soft: #0b1738;
+  --dl-glass: rgba(12, 23, 53, 0.75);
+  --dl-glass-border: rgba(255, 255, 255, 0.1);
+  --dl-primary: #22dba4;
+  --dl-info: #79a8ff;
+  --dl-warning: #f4ba2d;
+  --dl-danger: #ff6f7d;
+}

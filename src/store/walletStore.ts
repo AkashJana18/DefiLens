@@ -1,6 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage'
 import { create } from 'zustand'
-import { createJSONStorage, persist } from 'zustand/middleware'
 
 type WalletStore = {
   walletAddress: string | null
@@ -9,28 +7,17 @@ type WalletStore = {
   disconnectWallet: () => void
 }
 
-export const useWalletStore = create<WalletStore>()(
-  persist(
-    (set) => ({
+export const useWalletStore = create<WalletStore>((set) => ({
+  walletAddress: null,
+  isConnected: false,
+  connectWallet: (walletAddress) =>
+    set({
+      walletAddress,
+      isConnected: true,
+    }),
+  disconnectWallet: () =>
+    set({
       walletAddress: null,
       isConnected: false,
-      connectWallet: (walletAddress) =>
-        set({
-          walletAddress,
-          isConnected: true,
-        }),
-      disconnectWallet: () =>
-        set({
-          walletAddress: null,
-          isConnected: false,
-        }),
     }),
-    {
-      name: 'defilens.wallet',
-      storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({
-        walletAddress: state.walletAddress,
-      }),
-    },
-  ),
-)
+}))

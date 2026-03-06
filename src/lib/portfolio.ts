@@ -1,7 +1,8 @@
-import { getAssetsByOwner } from './helius'
-import { HeliusAsset, PortfolioAsset, PortfolioSnapshot } from '../types/portfolio'
+import { getAssetsByOwner } from '#src/lib/helius'
+import { HeliusAsset, PortfolioAsset, PortfolioSnapshot } from '#src/types/portfolio'
 
 const SOL_MINT = 'So11111111111111111111111111111111111111112'
+const FILE_TAG = '[src/lib/portfolio.ts]'
 
 function toAmount(balance: number | undefined, decimals: number | undefined) {
   if (balance === undefined || decimals === undefined) {
@@ -50,7 +51,14 @@ function normalizeTokenAsset(asset: HeliusAsset): PortfolioAsset | null {
 }
 
 export async function fetchNormalizedPortfolio(walletAddress: string): Promise<PortfolioSnapshot> {
+  console.log(`${FILE_TAG} fetchNormalizedPortfolio:start`, { walletAddress })
   const result = await getAssetsByOwner(walletAddress)
+  console.log(`${FILE_TAG} fetchNormalizedPortfolio:rpcResult`, {
+    walletAddress,
+    assetItems: result.items.length,
+    hasNativeBalance: Boolean(result.nativeBalance),
+  })
+
   const assets: PortfolioAsset[] = result.items
     .filter((asset) => asset.interface === 'FungibleToken' || asset.interface === 'FungibleAsset')
     .map(normalizeTokenAsset)
@@ -72,6 +80,11 @@ export async function fetchNormalizedPortfolio(walletAddress: string): Promise<P
   }
 
   const totalValueUSD = assets.reduce((total, asset) => total + (asset.usdValue ?? 0), 0)
+  console.log(`${FILE_TAG} fetchNormalizedPortfolio:done`, {
+    walletAddress,
+    normalizedAssets: assets.length,
+    totalValueUSD,
+  })
 
   return {
     assets,

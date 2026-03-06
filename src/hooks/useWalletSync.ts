@@ -1,25 +1,23 @@
-import { useEffect } from 'react'
-import { useMobileWallet } from '@wallet-ui/react-native-kit'
-import { useWalletStore } from '../store/walletStore'
+import { useWalletStore } from '#src/store/walletStore'
 
 export function useWalletSync() {
-  const { account, connect, disconnect } = useMobileWallet()
+  const walletAddress = useWalletStore((state) => state.walletAddress)
+  const isConnected = useWalletStore((state) => state.isConnected)
   const connectWallet = useWalletStore((state) => state.connectWallet)
   const disconnectWallet = useWalletStore((state) => state.disconnectWallet)
 
-  useEffect(() => {
-    if (account?.address) {
-      connectWallet(account.address.toString())
+  const connect = async () => {
+    if (walletAddress) {
+      connectWallet(walletAddress)
     }
-  }, [account, connectWallet])
+  }
 
   const disconnectAndClear = async () => {
-    await disconnect()
     disconnectWallet()
   }
 
   return {
-    account,
+    account: isConnected && walletAddress ? { address: walletAddress } : null,
     connect,
     disconnect: disconnectAndClear,
   }
